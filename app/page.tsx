@@ -1,14 +1,17 @@
 "use client"
 
 import React from "react"
-
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
+import { CookieProgress } from "@/components/cookie-progress"
+import { SectionDivider } from "@/components/section-divider"
+import { FloatingCTA } from "@/components/floating-cta"
 import Link from "next/link"
 import Image from "next/image"
 import { useEffect, useRef } from "react"
-import { ArrowRight, Heart, Star, Cake } from "lucide-react"
+import { ArrowRight, Heart, Star, Cake, Sparkles } from "lucide-react"
+import ProductCarousel from "@/components/product-carousel"
 
 const products = [
   {
@@ -88,8 +91,10 @@ function AnimatedSection({ children, className = "" }: { children: React.ReactNo
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background relative">
       <Navigation />
+      <FloatingCTA />
+      <CookieProgress />
 
       {/* Hero Section */}
       <section className="pt-32 pb-20 md:pt-40 md:pb-32 px-6">
@@ -97,8 +102,10 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="text-center lg:text-left">
               <AnimatedSection>
-                <p className="text-muted-foreground uppercase tracking-widest mb-4 text-sm">
+                <p className="inline-flex items-center gap-2 text-coral uppercase tracking-widest mb-4 text-sm font-medium">
+                  <Sparkles className="h-4 w-4" />
                   Windsor&apos;s Finest Bakery
+                  <Sparkles className="h-4 w-4" />
                 </p>
               </AnimatedSection>
               <AnimatedSection className="delay-100">
@@ -154,28 +161,30 @@ export default function HomePage() {
         </div>
       </section>
 
+      <SectionDivider variant="sprinkles" />
+
       {/* Features Section */}
       <section className="py-20 bg-secondary/50">
         <div className="max-w-7xl mx-auto px-6">
           <AnimatedSection>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="flex flex-col items-center text-center p-8 bg-background rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-                <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center mb-4">
-                  <Heart className="h-8 w-8 text-foreground" />
+                <div className="w-16 h-16 bg-peach rounded-full flex items-center justify-center mb-4">
+                  <Heart className="h-8 w-8 text-foreground fill-coral" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2 text-foreground">Made With Love</h3>
                 <p className="text-muted-foreground">Every cake is handcrafted with care and attention to detail</p>
               </div>
               <div className="flex flex-col items-center text-center p-8 bg-background rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-                <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center mb-4">
-                  <Star className="h-8 w-8 text-foreground" />
+                <div className="w-16 h-16 bg-gold/40 rounded-full flex items-center justify-center mb-4">
+                  <Star className="h-8 w-8 text-foreground fill-gold" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2 text-foreground">Premium Quality</h3>
                 <p className="text-muted-foreground">Using only the finest ingredients for exceptional taste</p>
               </div>
               <div className="flex flex-col items-center text-center p-8 bg-background rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-                <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center mb-4">
-                  <Cake className="h-8 w-8 text-foreground" />
+                <div className="w-16 h-16 bg-coral/30 rounded-full flex items-center justify-center mb-4">
+                  <Cake className="h-8 w-8 text-coral" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2 text-foreground">Custom Designs</h3>
                 <p className="text-muted-foreground">Bring your vision to life with our custom cake services</p>
@@ -184,6 +193,8 @@ export default function HomePage() {
           </AnimatedSection>
         </div>
       </section>
+
+      <SectionDivider variant="crumbs" />
 
       {/* Products Preview */}
       <section className="py-20 px-6">
@@ -197,28 +208,9 @@ export default function HomePage() {
             </div>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {products.slice(0, 3).map((product, index) => (
-              <AnimatedSection key={product.title} className={`delay-${(index + 1) * 100}`}>
-                <Link href="/menu" className="group block">
-                  <div className="relative aspect-square rounded-2xl overflow-hidden bg-secondary mb-4">
-                    <div className="absolute inset-0 bg-foreground/5 group-hover:bg-foreground/0 transition-colors z-10" />
-                    <Image
-                      src={product.image || "/placeholder.svg"}
-                      alt={product.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                  </div>
-                  <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-muted-foreground transition-colors">
-                    {product.title}
-                  </h3>
-                  <p className="text-muted-foreground">{product.description}</p>
-                </Link>
-              </AnimatedSection>
-            ))}
-          </div>
+          <AnimatedSection>
+            <ProductCarousel products={products} />
+          </AnimatedSection>
 
           <AnimatedSection className="mt-12 text-center">
             <Button asChild variant="outline" size="lg" className="rounded-full px-8 bg-transparent">
@@ -230,6 +222,8 @@ export default function HomePage() {
           </AnimatedSection>
         </div>
       </section>
+
+      <SectionDivider variant="sprinkles" />
 
       {/* Testimonials */}
       <section className="py-20 bg-secondary/50 px-6">
@@ -249,7 +243,7 @@ export default function HomePage() {
                 <div className="bg-background p-8 rounded-2xl shadow-sm">
                   <div className="flex gap-1 mb-4">
                     {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="h-5 w-5 fill-foreground text-foreground" />
+                      <Star key={i} className="h-5 w-5 fill-gold text-gold" />
                     ))}
                   </div>
                   <p className="text-foreground mb-6 italic leading-relaxed">{`"${testimonial.text}"`}</p>
@@ -260,6 +254,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <SectionDivider variant="crumbs" />
 
       {/* CTA Section */}
       <section className="py-20 px-6">

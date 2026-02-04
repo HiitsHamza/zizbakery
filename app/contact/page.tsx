@@ -10,7 +10,8 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import Image from "next/image"
 import { useState, useEffect, useRef } from "react"
-import { Send, MapPin, Mail, Clock, CheckCircle } from "lucide-react"
+import { Send, MapPin, Mail, Clock, CheckCircle, Sparkles } from "lucide-react"
+import { FloatingCTA } from "@/components/floating-cta"
 
 const eventTypes = [
   "Birthday",
@@ -104,12 +105,17 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen bg-background">
       <Navigation />
+      <FloatingCTA />
 
       {/* Hero Section */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 px-6 bg-secondary/30">
         <div className="max-w-7xl mx-auto text-center">
           <AnimatedSection>
-            <p className="text-muted-foreground uppercase tracking-widest mb-4 text-sm">Get In Touch</p>
+            <p className="inline-flex items-center gap-2 text-coral uppercase tracking-widest mb-4 text-sm font-medium">
+              <Sparkles className="h-4 w-4" />
+              Get In Touch
+              <Sparkles className="h-4 w-4" />
+            </p>
             <h1 className="text-5xl md:text-7xl font-semibold text-foreground mb-6 text-balance">
               {"Let's create something sweet"}
             </h1>
@@ -132,8 +138,8 @@ export default function ContactPage() {
                 
                 {isSubmitted ? (
                   <div className="text-center py-12">
-                    <div className="w-20 h-20 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
-                      <CheckCircle className="w-10 h-10 text-foreground" />
+                    <div className="w-20 h-20 bg-peach rounded-full flex items-center justify-center mx-auto mb-6">
+                      <CheckCircle className="w-10 h-10 text-coral" />
                     </div>
                     <h3 className="text-2xl font-semibold text-foreground mb-3">Thank you!</h3>
                     <p className="text-muted-foreground">
@@ -249,7 +255,7 @@ export default function ContactPage() {
                     <Button
                       type="submit"
                       size="lg"
-                      className="w-full rounded-full text-lg h-14"
+                      className="w-full rounded-full text-lg h-14 bg-coral hover:bg-coral/90 text-white"
                       disabled={isSubmitting}
                     >
                       {isSubmitting ? (
@@ -289,8 +295,8 @@ export default function ContactPage() {
 
                 <div className="space-y-6">
                   <div className="flex items-start gap-4 p-6 bg-secondary/50 rounded-2xl">
-                    <div className="w-12 h-12 bg-accent rounded-full flex items-center justify-center shrink-0">
-                      <MapPin className="h-6 w-6 text-foreground" />
+                    <div className="w-12 h-12 bg-coral/20 rounded-full flex items-center justify-center shrink-0">
+                      <MapPin className="h-6 w-6 text-coral" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-1">Location</h3>
@@ -299,8 +305,8 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-4 p-6 bg-secondary/50 rounded-2xl">
-                    <div className="w-12 h-12 bg-accent rounded-full flex items-center justify-center shrink-0">
-                      <Mail className="h-6 w-6 text-foreground" />
+                    <div className="w-12 h-12 bg-gold/30 rounded-full flex items-center justify-center shrink-0">
+                      <Mail className="h-6 w-6 text-gold" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-1">Email</h3>
@@ -314,7 +320,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-4 p-6 bg-secondary/50 rounded-2xl">
-                    <div className="w-12 h-12 bg-accent rounded-full flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 bg-peach rounded-full flex items-center justify-center shrink-0">
                       <Clock className="h-6 w-6 text-foreground" />
                     </div>
                     <div>
